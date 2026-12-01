@@ -28,6 +28,11 @@ def app():
 def test_page_renders_without_exception(app, page):
     at = app.switch_page(page).run()
     assert not at.exception, [e.value for e in at.exception]
+    notices = [warning.value for warning in at.warning if "Historical data" in warning.value]
+    assert len(notices) == 1
+    assert "Mar 23, 2023" in notices[0]
+    assert "Feb 17, 2024" in notices[0]
+    assert "does not show current conditions" in notices[0]
 
 
 def test_overview_has_four_kpis(app):

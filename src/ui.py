@@ -9,6 +9,17 @@ from src.data_loader import load_hospital, load_us
 KEY = "date_range"
 
 
+def historical_notice() -> None:
+    """Explain the coverage of the datasets on every page."""
+    us_end = load_us()["date"].max()
+    hospital_end = load_hospital()["date"].max()
+    st.warning(
+        f"**Historical data:** Cases and deaths end {us_end:%b %d, %Y}; "
+        f"hospital reporting ends {hospital_end:%b %d, %Y}. "
+        "This dashboard does not show current conditions."
+    )
+
+
 def bounds() -> tuple[pd.Timestamp, pd.Timestamp]:
     us, hos = load_us(), load_hospital()
     return min(us["date"].min(), hos["date"].min()), max(us["date"].max(), hos["date"].max())
