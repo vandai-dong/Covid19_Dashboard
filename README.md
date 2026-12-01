@@ -6,6 +6,9 @@ An interactive Streamlit dashboard for exploring the US COVID-19 pandemic: cases
 patterns, per-capita comparisons, and hospital impact. It started as an R Shiny app (kept in
 [`legacy/RShiny`](legacy/RShiny)) and was rebuilt in Python with a cleaner data pipeline, caching, tests and CI.
 
+**Historical data:** This dashboard does not show current conditions. Case and death data ends March 23, 2023;
+hospital data ends February 17, 2024. The app displays the latest dates available in its loaded datasets.
+
 **Live demo:** [open the app](https://covid19dashboard-5xwljm44ofcgzkk25gse8k.streamlit.app/)
 (hosted on Streamlit Community Cloud; it may take a few seconds to wake up if it has been idle)
 

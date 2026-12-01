@@ -3,7 +3,7 @@ import streamlit as st
 
 st.set_page_config(page_title="US COVID-19 Dashboard", page_icon=":material/coronavirus:", layout="wide")
 
-from src.ui import sidebar_date_range  # noqa: E402  (must follow set_page_config)
+from src.ui import historical_notice, sidebar_date_range  # noqa: E402  (must follow set_page_config)
 
 pages = [
     st.Page("app_pages/overview.py", title="Overview", icon=":material/dashboard:", default=True),
@@ -16,4 +16,5 @@ pages = [
 ]
 
 sidebar_date_range()
+historical_notice()
 st.navigation(pages).run()

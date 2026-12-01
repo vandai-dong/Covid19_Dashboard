@@ -8,8 +8,8 @@ us, states, hos = load_us(), load_states(), load_hospital()
 
 st.markdown(
     f"""
-An interactive Streamlit dashboard exploring the US COVID-19 pandemic: cases and deaths, regional
-patterns, and hospital impact.
+A historical dashboard exploring the US COVID-19 pandemic: cases and deaths, regional
+patterns, and hospital impact. It does not show current conditions.
 
 **Data freshness**
 - Cases and deaths (NYT): through **{us['date'].max():%b %d, %Y}**. The NYT stopped updating this dataset in March 2023.
