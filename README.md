@@ -36,7 +36,8 @@ patterns, per-capita comparisons, and hospital impact. It started as an R Shiny 
 | **Music & COVID** | Did the audio profile of Spotify's weekly global Top 200 change after the pandemic was declared? Before/during tests with multiple-comparison correction, feature distributions, and a lagged comparison with US cases |
 | **Data & About** | Sources, data-freshness notes, CSV downloads |
 
-A shared sidebar date range applies across pages. Empty or partial selections show a message instead of an error.
+Sidebar date ranges are shared by Trends and Regions for cases and deaths, and by Hospitals for hospital data.
+Overview and Map have their own date controls; Music uses a fixed window. Partial selections show a message.
 
 ## Tech stack
 
