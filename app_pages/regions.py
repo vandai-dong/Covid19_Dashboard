@@ -8,6 +8,7 @@ from src.ui import get_date_range
 
 st.title("Regional comparison")
 st.caption("US Census regions: Northeast, Midwest, South, West (territories grouped as Other).")
+st.caption("Negative daily values reflect downward reporting revisions, not negative infections or deaths.")
 
 start, end = get_date_range()
 states = load_states()

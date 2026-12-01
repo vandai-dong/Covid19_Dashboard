@@ -46,6 +46,7 @@ def test_period_change():
     assert period_change(s, 7) == 100
     assert period_change(pd.Series([1, 2, 3]), 7) is None
     assert period_change(pd.Series([0] * 7 + [5] * 7), 7) is None
+    assert period_change(pd.Series([-1] * 7 + [5] * 7), 7) is None
 
 
 def _us(days=20):
@@ -55,14 +56,14 @@ def _us(days=20):
     )
 
 
-def test_summarise_us_floors_negative_and_handles_missing_date():
+def test_summarise_us_preserves_negative_and_handles_missing_date():
     us = _us()
     s = summarise_us(us, us["date"].iloc[-1])
     assert s["total_cases"] == 19 and s["daily_cases"] == 1
     assert s["cases_change_pct"] == 0
     assert summarise_us(us, pd.Timestamp("1999-01-01")) == {}
     first = summarise_us(us, us["date"].iloc[0])
-    assert first["daily_deaths"] == 0  # negative revision floored
+    assert first["daily_deaths"] == -1
     assert first["cases_change_pct"] is None  # not enough history
 
 
@@ -72,7 +73,7 @@ def test_top_n_handles_small_inputs(n):
     assert len(top_n(df, "State", "x", n)) == min(n, 1)
 
 
-def test_weekly_cases_is_trailing_7_day_sum_and_floors_negatives():
+def test_weekly_cases_is_trailing_7_day_sum_and_preserves_negatives():
     dates = pd.date_range("2020-01-21", periods=21)
     us = pd.DataFrame({"date": dates, "daily_cases": [1] * 20 + [-5]})
     weeks = pd.Series(pd.to_datetime(["2020-01-03", "2020-01-27", "2020-02-10"]))
@@ -80,7 +81,7 @@ def test_weekly_cases_is_trailing_7_day_sum_and_floors_negatives():
     assert out.index.tolist() == weeks.tolist()
     assert out.iloc[0] == 0   # before the first NYT record
     assert out.iloc[1] == 7   # Jan 21-27 inclusive
-    assert out.iloc[2] == 6   # Feb 4-10: six 1s, and the -5 revision on Feb 10 is floored to 0
+    assert out.iloc[2] == 1   # Feb 4-10: six 1s and a -5 revision
 
 
 def test_lagged_correlation_peaks_at_true_lag():

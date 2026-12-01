@@ -34,7 +34,7 @@ def period_change(series: pd.Series, days: int = 7) -> float | None:
         return None
     current = series.iloc[-days:].sum()
     previous = series.iloc[-2 * days : -days].sum()
-    if previous == 0:
+    if previous <= 0:
         return None
     return (current - previous) / previous * 100
 
@@ -46,26 +46,26 @@ def summarise_us(us: pd.DataFrame, as_of: pd.Timestamp) -> dict:
     if history.empty or history["date"].iloc[-1] != as_of:
         return {}
     row = history.iloc[-1]
-    avg7 = history["daily_cases"].clip(lower=0).tail(7).mean()
-    avg7_d = history["daily_deaths"].clip(lower=0).tail(7).mean()
+    avg7 = history["daily_cases"].tail(7).mean()
+    avg7_d = history["daily_deaths"].tail(7).mean()
     return {
         "total_cases": int(row["cases"]),
         "total_deaths": int(row["deaths"]),
-        "daily_cases": int(max(row["daily_cases"], 0)),
-        "daily_deaths": int(max(row["daily_deaths"], 0)),
+        "daily_cases": int(row["daily_cases"]),
+        "daily_deaths": int(row["daily_deaths"]),
         "avg7_cases": float(avg7),
         "avg7_deaths": float(avg7_d),
-        "cases_change_pct": period_change(history["daily_cases"].clip(lower=0)),
-        "deaths_change_pct": period_change(history["daily_deaths"].clip(lower=0)),
+        "cases_change_pct": period_change(history["daily_cases"]),
+        "deaths_change_pct": period_change(history["daily_deaths"]),
     }
 
 
 def weekly_cases(us: pd.DataFrame, week_ends: pd.Series) -> pd.Series:
-    """New US cases in the 7 days ending on each date in ``week_ends`` (negative revisions floored at 0).
+    """Signed change in US cases in the 7 days ending on each date in ``week_ends``.
 
     Dates before the first NYT record count as 0 cases. Returned series is indexed by ``week_ends``.
     """
-    daily = us.set_index("date")["daily_cases"].clip(lower=0)
+    daily = us.set_index("date")["daily_cases"]
     full = pd.date_range(min(daily.index.min(), week_ends.min() - pd.Timedelta(days=6)), daily.index.max(), freq="D")
     rolled = daily.reindex(full, fill_value=0).rolling(7, min_periods=7).sum()
     out = rolled.reindex(pd.DatetimeIndex(week_ends))

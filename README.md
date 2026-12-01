@@ -93,7 +93,7 @@ Tests cover the metric functions, the ETL transforms, and a smoke test that rend
 ## Data notes and limitations
 
 - **NYT cases/deaths end on 2023-03-23**; the NYT stopped updating the dataset. HHS hospital data runs to 2024-02-17.
-- Daily numbers are differences of cumulative totals. Retroactive revisions cause negative values, which are floored at 0.
+- Daily numbers are signed differences of cumulative totals. Negative values reflect retroactive reporting revisions, not negative infections or deaths.
 - HHS reporting contains isolated errors (e.g. one Texas record of 13,738 admissions for ages 18-19); the ETL masks
   such obvious spikes (see `mask_spikes`).
 - Per-100k rates use 2020 Census resident population.

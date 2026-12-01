@@ -7,6 +7,7 @@ from src.ui import get_date_range
 
 st.title("Trends")
 st.caption("Compare the US and individual states over time.")
+st.caption("Negative daily values reflect downward reporting revisions, not negative infections or deaths.")
 
 start, end = get_date_range()
 us, states = load_us(), load_states()
@@ -46,6 +47,12 @@ if normalise and selected:
 df = df[(df["date"] >= start) & (df["date"] <= end)]
 if df.empty:
     empty_state("No case data in that date range. NYT data ends on " f"{us['date'].max():%b %d, %Y}.")
+
+if log_y:
+    st.caption("Log scale omits zero and negative values, including downward revisions.")
+    df = df[df[value] > 0]
+    if df.empty:
+        empty_state("No positive values are available for the logarithmic scale.")
 
 label = f"{outcome} ({'per 100k' if normalise and selected else 'count'})"
 show(line_chart(df, "date", value, color=series, y_label=label, log_y=log_y, height=460))

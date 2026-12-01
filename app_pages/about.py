@@ -16,7 +16,7 @@ patterns, and hospital impact.
 - Hospital capacity (HHS): through **{hos['date'].max():%b %d, %Y}**.
 
 **Notes**
-- Daily values are first differences of cumulative totals. Negative values (caused by retroactive revisions) are floored at 0.
+- Daily values are signed differences of cumulative totals. Negative values reflect retroactive reporting revisions, not negative infections or deaths.
 - Per-100k figures use 2020 Census resident population.
 - 7-day averages are trailing.
 

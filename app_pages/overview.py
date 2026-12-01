@@ -7,6 +7,7 @@ from src.metrics import summarise_us, top_n
 
 st.title("Overview")
 st.caption("US COVID-19 headline numbers and the hardest-hit states on a given day.")
+st.caption("Negative daily values reflect downward reporting revisions, not negative infections or deaths.")
 
 us, states = load_us(), load_states()
 lo, hi = us["date"].min(), us["date"].max()

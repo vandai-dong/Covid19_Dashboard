@@ -114,6 +114,7 @@ with right:
 
 # --------------------------------------------------------- COVID overlay
 st.subheader("Compared with US COVID-19 cases")
+st.caption("Weekly case changes include signed reporting revisions; negative values are corrections, not negative infections.")
 us = load_us()
 w = weekly[weekly["feature"] == feature].sort_values("week").reset_index(drop=True)
 w["cases"] = weekly_cases(us, w["week"]).to_numpy()

@@ -5,14 +5,12 @@ import pandas as pd
 import streamlit as st
 
 from src import config
-from src.metrics import clip_negative, per_100k
+from src.metrics import per_100k
 
 
 @st.cache_data(show_spinner=False)
 def load_us() -> pd.DataFrame:
     df = pd.read_csv(config.US_FILE, parse_dates=["date"])
-    for col in ("daily_cases", "daily_deaths"):
-        df[col] = clip_negative(df[col])
     return df.sort_values("date").reset_index(drop=True)
 
 
@@ -20,8 +18,6 @@ def load_us() -> pd.DataFrame:
 def load_states() -> pd.DataFrame:
     """State-level NYT data with population-adjusted columns and region."""
     df = pd.read_csv(config.STATES_FILE, parse_dates=["Date"])
-    for col in ("daily_cases", "daily_deaths"):
-        df[col] = clip_negative(df[col])
     pop = pd.read_csv(config.POPULATION_FILE)
     df = df.merge(pop, on="State", how="left")
     df["cases_per_100k"] = per_100k(df["Total_Cases"], df["Population"])
